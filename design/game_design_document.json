@@ -1,0 +1,117 @@
+{
+  "title": "Ironlock Factory",
+  "language": [
+    "en"
+  ],
+  "hook": "Escape the stalker before dusk",
+  "game_overview": "Scavenge motorbike parts across a sprawling abandoned factory over 4 harrowing days while hiding in lockers from a relentless iron-masked stalker.",
+  "artstyle": "gritty-horror",
+  "genre": "action_adventure",
+  "winning_condition": "Find all 5 missing motorbike parts across the factory wings, install them on the escape bike in the Garage Bay, and start the engine to break out before Day 4 ends.",
+  "losing_condition": "Get caught by the Factory Stalker on Day 4, exhausting all 4 survival days before repairing and starting the escape motorbike.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape",
+    "portrait"
+  ],
+  "input_methods": [
+    "touch",
+    "mouse",
+    "keyboard"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": false,
+  "mobile_playable": true,
+  "content_descriptors": [
+    "fear_horror",
+    "violence"
+  ],
+  "controls": [
+    {
+      "input": "W / A / S / D or Arrow Keys / Touch: Left-thumb floating stick (analog)",
+      "action": "Walk and strafe through 12 enclosed factory rooms and corridors."
+    },
+    {
+      "input": "Click-to-Look Mouse, Mouse Drag, or Q / C / Touch: Full-screen look drag",
+      "action": "Rotate the first-person view and sweep your handheld flashlight across dark rooms."
+    },
+    {
+      "input": "E or Space / Touch: Right-thumb USE (tap)",
+      "action": "Open drawers and cupboards, pick up or swap 1 motorbike part into your hand, assemble it onto the bike, or hide in steel lockers."
+    },
+    {
+      "input": "G / Touch: Right-thumb DROP (tap) & F / Touch: LIGHT (tap)",
+      "action": "Drop the currently held motorbike part or toggle your handheld flashlight."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "Render touch controls as an HTML DOM sibling overlay outside the 3D canvas gated by pointer-coarse touch mode while keeping keyboard controls active every frame. Map the left thumb to a floating analog XY stick for movement, and map the right thumb to one held look-drag surface plus two compact momentary tap buttons (Interact/Hide and Flashlight).",
+      "summary": "Left-thumb floating analog stick with right-thumb look drag and two momentary action taps."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "1. Asymmetric Pursuit: The Factory Stalker moves faster than the player, making stealth, sightline breaks, and locker timing essential. 2. Sprawling Industrial Discovery: A multi-wing factory with distinct landmarks rewards spatial memory across 4 days. 3. High-Stakes Scavenging: Every motorbike part installed brings freedom closer while heightening the stalker's aggression.",
+      "summary": "Core survival-horror pillars driving tension, exploration, and replayable stealth."
+    },
+    {
+      "title": "Intro Cutscene & 4-Day Narrative",
+      "content": "When starting a new run, a real-time 3D intro cutscene plays outside the looming factory gates at night: the player's car sputters and stalls on the rainy road, the player steps out searching the dark perimeter for fuel, and the iron-masked Stalker lunges from behind with a heavy wrench, triggering a dramatic blackout transition into Day 1 inside the Holding Cell. Players can also skip the cutscene on replays. Each capture advances the counter (Day 1 to Day 4) while keeping already-installed bike parts intact.",
+      "summary": "Playable-style 3D intro sequence transitioning seamlessly into Day 1 captivity."
+    },
+    {
+      "title": "Core Loop",
+      "content": "Wake in the Holding Cell -> Explore 12 enclosed factory rooms (Holding Cell, Security Room, Garage Bay, Break Room, Foreman Office, Assembly Workshop, Boiler Furnace, Chemical Lab, Generator Hall, Tool Vault, Storage Warehouse, Main Corridors) -> Open steel drawers and cupboards or inspect worktables to discover the 5 spread-out motorbike parts -> Carry 1 part visibly in your 3D right hand back to the Garage Bay to bolt it onto the motorbike -> Hide in steel lockers when the Stalker hunts -> Ignite the fully assembled motorbike to burst out the Exit Shutter before Day 4 ends.",
+      "summary": "Search drawers, cupboards, and tables across 12 rooms, carry 1 part at a time in your hand, and assemble the escape bike."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "1. One-Part Hand Inventory: Hold 1 motorbike part visibly in your first-person 3D right hand while your left hand holds the flashlight; assemble it onto the Garage motorbike or swap/drop it anytime. 2. Searchable Drawers, Cupboards & Tables: 16 interactive furniture pieces (sliding drawers, double-door steel cupboards, and workbenches) conceal the 5 spread-out parts alongside empty decoys. 3. Horror Audio & Close-Up Capture: Features dissonant chase stings, metallic Stalker growls, punchy heartbeats, heavy wrench-smash hit impacts, a close-up illuminated Stalker capture lunge, and dramatic full-screen DAY 1 to DAY 4 transition screens with horror bell tolls.",
+      "summary": "Single-part hand carrying, searchable drawers and cupboards, locker stealth, and terrifying Stalker chase audio."
+    },
+    {
+      "title": "3D Camera & Movement Alignment",
+      "content": "3D Coordinate System: Standard Three.js right-handed coordinates (+Y Up, +X Right, -Z Forward). Camera Perspective: First-person survival camera (FOV 68 desktop, widened smoothly on portrait viewports) with subtle head-bob while walking, smooth yaw/pitch rotation via mouse drag or touch look drag, and slatted locker-interior viewpoint when hiding. Asset Orientation: All custom 3D vehicles, lockers, machinery, and the Stalker are authored facing -Z with feet/wheels resting strictly at Y = 0. Movement Physics Dynamics: Smooth collision-checked kinematic movement against factory walls, machinery, and props using axis-separated sliding bounds and Rapier static world colliders for rock-solid zero-tunneling stability.",
+      "summary": "Immersive first-person 3D camera aligned to Three.js right-handed coordinates."
+    },
+    {
+      "title": "3D Scene & Environment Structure",
+      "content": "3D Scene Separation: Set in an ominous nocturnal abandoned steel factory during a misty midnight storm. Uses a moody dark-industrial high-intensity physically correct lighting rig (amber sodium overhead lamps, cool moonlit skylight fill, emerald exit signage, and crimson warning beacons) so rooms stay tense yet clearly navigable without pitch-black voids. World Structure: A large interconnected 8-zone single-floor industrial complex (approx. 76m x 64m) with procedurally detailed pillars, conveyor belts, boilers, vats, shelving racks, office desks, steel lockers, exterior intro highway/car yard, and a central Garage Bay housing the escape motorbike. Hazard Affordance: The Stalker emits a menacing crimson headlamp/eye glow and directional heartbeat pulse; collectible parts gleam with pulsing warm amber outlines and floating dust motes; usable lockers feature subtle cyan-tinted handle latches. UI & HUD Overlay Integration: Day counter, parts collected, stealth status, and Menu button stay pinned in a compact top safe-zone header outside central gameplay.",
+      "summary": "Atmospheric nocturnal industrial factory with multi-zone landmarks and crisp visual readability."
+    },
+    {
+      "title": "Characters & Enemies",
+      "content": "Player: Stranded motorist navigating in first-person with a handheld industrial flashlight and steady footsteps. Enemy (The Factory Stalker): A towering, hunched industrial horror figure wearing crimson-stained charcoal coveralls, a weathered iron welder's visor with glowing crimson eyes, heavy boots, and a massive steel pipe wrench. Patrols the factory, listens for nearby sprints/footsteps, and pursues slightly faster than the player's top speed.",
+      "summary": "The stranded survivor and the relentless iron-masked Factory Stalker."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "1. Heartbeat & Red Vignette: Intensifies smoothly as the Stalker closes distance, giving clear escape warnings before line-of-sight contact. 2. Room Zone Indicator & Radar Ping: Displays the current factory wing name and highlights nearby interactables when close. 3. Persistent Repair Progress: Parts already installed on the motorbike remain installed when advancing from Day 1 to Day 4.",
+      "summary": "Diegetic proximity alerts, spatial audio cues, and subtle objective guidance."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "Anticipation Juice: Subtle footsteps head-bob, flashlight sway lag, locker door swing-and-creak animation, and tense metallic breath sounds while hiding. State Change Juice: Dynamic crimson danger vignette, flickering emergency beacons during chases, and procedural horror ambient drone with distant industrial clanks. Impact Juice: Dramatic wrench-swing lunge with camera jolt and blackout transition on capture, spark bursts when mounting motorbike parts, and engine roar with shutter-door crash on victory.",
+      "summary": "Layered horror atmosphere, dynamic camera feedback, and tactile interactions."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Designed for single-player horror and stealth-escape fans. Score rewards fast escape times, parts installed, narrow stealth escapes from lockers, and surviving with unused days remaining, synced automatically to the global leaderboard.",
+      "summary": "Single-player horror survival scoring for global leaderboard runs."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Includes visual proximity danger pulses so players can sense the Stalker even with muted audio, adjustable flashlight brightness, responsive portrait and landscape layouts, and unified keyboard, mouse, and two-thumb touch support.",
+      "summary": "Readable contrast, optional look-assist, and clear visual cues for audio threats."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Main Title Overlay -> Real-Time 3D Intro Cutscene (with Skip option) -> Day 1-4 3D Factory Survival -> Pause/How-to-Play/Audio Controls -> Victory Escape Sequence or Day 4 Game Over screen with instant restart and persistent run resume support.",
+      "summary": "Seamless start, cutscene, 4-day survival progression, pause, and restart flow."
+    }
+  ]
+}
