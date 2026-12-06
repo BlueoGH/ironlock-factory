@@ -1,0 +1,83 @@
+{
+  "schema": [
+    {
+      "name": "maxDays",
+      "type": "number",
+      "label": "Survival Days",
+      "default": 4,
+      "min": 2,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "name": "playerSpeed",
+      "type": "number",
+      "label": "Player Speed",
+      "default": 4.8,
+      "min": 3.2,
+      "max": 6.8,
+      "step": 0.2
+    },
+    {
+      "name": "stalkerChaseSpeed",
+      "type": "number",
+      "label": "Stalker Chase Speed",
+      "default": 5.45,
+      "min": 3.8,
+      "max": 7.4,
+      "step": 0.2
+    },
+    {
+      "name": "stalkerPatrolSpeed",
+      "type": "number",
+      "label": "Stalker Patrol Speed",
+      "default": 3.2,
+      "min": 2.0,
+      "max": 5.0,
+      "step": 0.2
+    },
+    {
+      "name": "stalkerSightRange",
+      "type": "number",
+      "label": "Stalker Vision Range",
+      "default": 20,
+      "min": 10,
+      "max": 30,
+      "step": 2
+    },
+    {
+      "name": "flashlightBrightness",
+      "type": "number",
+      "label": "Flashlight Power",
+      "default": 72,
+      "min": 30,
+      "max": 110,
+      "step": 5
+    },
+    {
+      "name": "playIntroCutscene",
+      "type": "boolean",
+      "label": "Play Intro Cutscene",
+      "default": true
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Horror Music Volume",
+      "default": 0.24,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ],
+  "values": {
+    "maxDays": 4,
+    "playerSpeed": 4.8,
+    "stalkerChaseSpeed": 5.45,
+    "stalkerPatrolSpeed": 3.2,
+    "stalkerSightRange": 20,
+    "flashlightBrightness": 72,
+    "playIntroCutscene": true,
+    "defaultMusicVolume": 0.24
+  }
+}
