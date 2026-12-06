@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="h-full w-full">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Ironlock Factory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      html, body, #root { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #000; touch-action: none; }
+    </style>
   </head>
-  <body style="margin:0;padding:0;overflow:hidden;background:#000;">
+  <body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
